@@ -24,6 +24,11 @@ class ListeTaches
         $requete = $this->pdo->prepare(
             'INSERT INTO taches (titre, terminee) VALUES (:titre, 0)'
         );
+
+        // execute() associe directement la valeur à :titre.
+        // Forme plus détaillée, équivalente :
+        // $requete->bindValue(':titre', $titre, PDO::PARAM_STR);
+        // $requete->execute();
         $requete->execute(['titre' => $titre]);
     }
 
@@ -32,6 +37,10 @@ class ListeTaches
         $requete = $this->pdo->prepare(
             'UPDATE taches SET terminee = 1 WHERE id = :id'
         );
+
+        // Ici, bindValue() permettrait de préciser que l'identifiant est un entier :
+        // $requete->bindValue(':id', $id, PDO::PARAM_INT);
+        // $requete->execute();
         $requete->execute(['id' => $id]);
     }
 
@@ -40,6 +49,10 @@ class ListeTaches
         $requete = $this->pdo->prepare(
             'DELETE FROM taches WHERE id = :id'
         );
+
+        // Même possibilité pour la suppression :
+        // $requete->bindValue(':id', $id, PDO::PARAM_INT);
+        // $requete->execute();
         $requete->execute(['id' => $id]);
     }
 }
