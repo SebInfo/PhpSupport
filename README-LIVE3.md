@@ -118,6 +118,48 @@ Il faut ensuite se déconnecter et se reconnecter, car le rôle est enregistré 
 la session au moment de la connexion. Aucun compte administrateur ni mot de passe
 prédéfini n'est fourni par le projet.
 
+## Étape 4 — Déconnexion et sécurisation des sessions
+
+Fichiers créés ou modifiés :
+
+- `public/deconnexion.php` : déconnexion déclenchée uniquement par POST ;
+- `public/index.php` : formulaire de déconnexion ;
+- `config/session.php` : commentaires de finalisation sur les attributs du cookie.
+
+La déconnexion vide d'abord les données PHP de la session, supprime ensuite le
+cookie dans le navigateur, puis détruit les données conservées côté serveur. Ces
+trois actions sont complémentaires. Une requête GET vers `deconnexion.php` reçoit
+HTTP 405 ; le formulaire POST redirige vers la connexion.
+
+La configuration de session utilise `session.use_strict_mode`,
+`session.use_only_cookies`, `HttpOnly`, `SameSite=Lax` et une régénération de
+l'identifiant après la connexion. L'attribut `Secure` est activé uniquement quand
+la connexion directe utilise HTTPS, ce qui permet le serveur local HTTP. En
+production, l'application doit impérativement être déployée en HTTPS.
+
+```php
+// Renouvelle l'identifiant pour limiter la fixation de session.
+session_regenerate_id(true);
+```
+
+Dans le navigateur, observer les attributs du cookie, se déconnecter puis essayer
+d'accéder à nouveau aux tâches. Conserver provisoirement l'ancien cookie dans les
+outils de développement permet de montrer qu'il ne donne plus accès à la session.
+
+## Résultats des tests
+
+Les tests HTTP locaux réalisés couvrent : inscription valide, email invalide,
+email déjà utilisé, connexion invalide, connexion valide, redirection anonyme
+vers la connexion, accès aux tâches authentifié, administration refusée à un
+utilisateur et administration autorisée à un admin après nouvelle connexion. La
+déconnexion en GET est refusée (HTTP 405), la déconnexion POST redirige (HTTP 303)
+et la réutilisation de l'ancien identifiant est redirigée vers la connexion.
+
+Les tests ont été effectués avec PHP 8.4.27, PDO MySQL et mbstring ; Composer
+valide les exigences de plateforme des dépendances existantes. Le CRUD des tâches
+a aussi été vérifié après connexion : ajout, passage à terminée et suppression
+renvoient chacun une redirection HTTP 303.
+
 ## Limites pédagogiques
 
 La protection CSRF, la limitation des tentatives de connexion, la confirmation

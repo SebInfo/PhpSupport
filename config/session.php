@@ -11,10 +11,15 @@ $https = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on';
 
 // Ces paramètres doivent être définis avant le démarrage de la session.
 session_set_cookie_params([
+    // 0 : le navigateur supprime le cookie quand sa session se termine.
     'lifetime' => 0,
+    // Le cookie est valable pour toutes les pages de l'application.
     'path' => '/',
+    // JavaScript ne peut pas lire le cookie de session.
     'httponly' => true,
+    // Le cookie passe uniquement par HTTPS lorsque HTTPS est utilisé.
     'secure' => $https,
+    // Limite l'envoi du cookie lors de certaines navigations intersites.
     'samesite' => 'Lax',
 ]);
 

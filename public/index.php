@@ -88,6 +88,10 @@ $taches = $listeTaches->toutes();
     <p><a href="administration.php">Administration</a></p>
 <?php endif; ?>
 
+<form method="post" action="deconnexion.php">
+    <button type="submit">Se déconnecter</button>
+</form>
+
 <ul>
     <?php foreach ($taches as $tache): ?>
         <li>
