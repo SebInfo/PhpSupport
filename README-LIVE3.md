@@ -1,0 +1,74 @@
+# Live 3 — Authentification, sessions et contrôle des droits d'accès
+
+## Objectifs pédagogiques
+
+Ce troisième live ajoute une authentification simple à l'application de tâches
+développée lors des deux premiers lives. Il présente successivement :
+
+1. l'inscription et le hachage des mots de passe ;
+2. la connexion et les sessions PHP ;
+3. les profils utilisateur et admin ;
+4. la déconnexion et le durcissement des sessions.
+
+Le code est prévu pour une démonstration locale d'une heure. Il ne constitue pas
+une application prête pour la production.
+
+## Prérequis et installation
+
+- PHP 8.4 avec les extensions `pdo_mysql` et `mbstring` ;
+- MySQL 8.4 LTS ;
+- Composer.
+
+Installer les dépendances, puis créer `config/database.php` à partir de
+`config/database.php.example` et adapter la connexion MySQL :
+
+```bash
+composer install
+```
+
+Pour une nouvelle base, exécuter `schema.sql`. Pour une base créée aux lives
+précédents, exécuter `migrations/live3.sql` : ce script ajoute seulement la table
+`utilisateurs` et conserve les tâches existantes.
+
+Lancer ensuite le serveur depuis la racine :
+
+```bash
+php -S localhost:8001 -t public
+```
+
+## Étape 1 — Inscription et hachage des mots de passe
+
+Fichiers créés ou modifiés :
+
+- `src/Utilisateur.php` : recherche et ajout d'un compte avec PDO ;
+- `public/inscription.php` : formulaire et validation côté serveur ;
+- `schema.sql` et `migrations/live3.sql` : table `utilisateurs` ;
+- ce fichier de préparation du live.
+
+Ouvrir `http://localhost:8001/inscription.php` et créer un compte. Tester aussi
+une adresse email invalide, deux mots de passe différents et une adresse déjà
+utilisée. Dans MySQL, constater que la colonne `mot_de_passe` contient une
+empreinte et jamais le mot de passe en clair.
+
+Les fonctions importantes sont `filter_var()`, `password_hash()` et les requêtes
+préparées PDO. Le rôle est fixé à `utilisateur` par la requête SQL : il ne provient
+jamais du formulaire.
+
+```php
+$empreinte = password_hash(
+    $motDePasse,
+    PASSWORD_DEFAULT
+);
+```
+
+## Tests de l'étape 1
+
+La syntaxe PHP et les vérifications automatiques seront exécutées pendant le
+développement. Les tests MySQL et navigateur nécessitent une base locale prête :
+ils restent à effectuer si elle n'est pas disponible dans l'environnement.
+
+## Limites pédagogiques
+
+La protection CSRF, la limitation des tentatives de connexion, la confirmation
+par email et la réinitialisation de mot de passe ne font pas partie de cet atelier.
+`SameSite=Lax`, étudié à l'étape 4, ne remplace pas une protection CSRF complète.
