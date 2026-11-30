@@ -63,9 +63,34 @@ $empreinte = password_hash(
 
 ## Tests de l'étape 1
 
-La syntaxe PHP et les vérifications automatiques seront exécutées pendant le
-développement. Les tests MySQL et navigateur nécessitent une base locale prête :
-ils restent à effectuer si elle n'est pas disponible dans l'environnement.
+Les vérifications effectuées sont : syntaxe PHP, migration MySQL locale,
+inscription valide (redirection HTTP 303), email invalide (HTTP 422), email déjà
+utilisé (HTTP 422) et contrôle de l'empreinte avec `password_verify()`.
+
+## Étape 2 — Connexion et sessions PHP
+
+Fichiers créés ou modifiés :
+
+- `config/session.php` : configuration centralisée et démarrage de session ;
+- `public/connexion.php` : formulaire et vérification avec `password_verify()` ;
+- `public/index.php` : accès réservé à un utilisateur connecté.
+
+Les données mémorisées dans la session sont l'identifiant, l'adresse email et le
+rôle de l'utilisateur. Ni le mot de passe, ni son empreinte n'y sont conservés.
+Après une connexion réussie, `session_regenerate_id(true)` renouvelle
+l'identifiant de session afin de limiter les risques de fixation de session.
+
+Dans le navigateur, essayer d'abord `http://localhost:8001/index.php` sans être
+connecté : la page redirige vers la connexion. Tester un mot de passe erroné, puis
+se connecter et actualiser la page. Les outils de développement du navigateur
+permettent alors d'observer le cookie de session.
+
+```php
+if (!isset($_SESSION['utilisateur_id'])) {
+    header('Location: connexion.php');
+    exit;
+}
+```
 
 ## Limites pédagogiques
 

@@ -1,5 +1,11 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../config/session.php';
+
+if (!isset($_SESSION['utilisateur_id'])) {
+    header('Location: connexion.php');
+    exit;
+}
 
 /**
  * Échappe un texte avant de l'insérer dans le HTML.
@@ -74,6 +80,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $taches = $listeTaches->toutes();
 ?>
 <h1>Mes tâches</h1>
+
+<p>Connecté avec l'adresse <?= e((string) $_SESSION['email']) ?></p>
 
 <ul>
     <?php foreach ($taches as $tache): ?>
