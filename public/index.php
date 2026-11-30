@@ -83,6 +83,11 @@ $taches = $listeTaches->toutes();
 
 <p>Connecté avec l'adresse <?= e((string) $_SESSION['email']) ?></p>
 
+<?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+    <?php // Masquer ce lien ne protège pas la page : le contrôle est aussi côté serveur. ?>
+    <p><a href="administration.php">Administration</a></p>
+<?php endif; ?>
+
 <ul>
     <?php foreach ($taches as $tache): ?>
         <li>

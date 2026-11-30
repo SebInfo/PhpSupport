@@ -92,6 +92,32 @@ if (!isset($_SESSION['utilisateur_id'])) {
 }
 ```
 
+## Étape 3 — Profils et contrôle des droits d'accès
+
+Fichiers créés ou modifiés :
+
+- `src/Utilisateur.php` : liste dédiée à l'administration, sans empreinte ;
+- `public/administration.php` : page réservée aux administrateurs ;
+- `public/index.php` : lien d'administration affiché seulement à un admin.
+
+L'authentification vérifie l'identité d'une personne. L'autorisation vérifie ce
+qu'elle peut faire. Le lien est masqué pour un utilisateur simple, mais ce n'est
+pas une protection : `administration.php` contrôle toujours la session et le rôle
+côté serveur. Un utilisateur simple qui saisit directement l'URL reçoit HTTP 403.
+
+Pour transformer un compte déjà créé en administrateur lors de la démonstration,
+exécuter dans MySQL :
+
+```sql
+UPDATE utilisateurs
+SET role = 'admin'
+WHERE email = 'admin@example.com';
+```
+
+Il faut ensuite se déconnecter et se reconnecter, car le rôle est enregistré dans
+la session au moment de la connexion. Aucun compte administrateur ni mot de passe
+prédéfini n'est fourni par le projet.
+
 ## Limites pédagogiques
 
 La protection CSRF, la limitation des tentatives de connexion, la confirmation

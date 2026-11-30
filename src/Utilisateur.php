@@ -54,4 +54,20 @@ class Utilisateur
             'mot_de_passe' => $empreinte,
         ]);
     }
+
+    /**
+     * Retourne les informations utiles pour l'administration des comptes.
+     *
+     * L'empreinte du mot de passe est volontairement absente du résultat.
+     *
+     * @return array<int, array{id: int, email: string, role: string}>
+     */
+    public function tousPourAdministration(): array
+    {
+        $requete = $this->pdo->query(
+            'SELECT id, email, role FROM utilisateurs ORDER BY email'
+        );
+
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
