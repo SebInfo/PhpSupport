@@ -4,10 +4,10 @@
 
 <?php if ($estAdministrateur): ?>
     <?php // Masquer ce lien ne protège pas la page : le contrôle est aussi côté serveur. ?>
-    <p><a href="administration.php">Administration</a></p>
+    <p><a href="index.php?page=administration">Administration</a></p>
 <?php endif; ?>
 
-<form method="post" action="deconnexion.php">
+<form method="post" action="index.php?page=deconnexion">
     <button type="submit">Se déconnecter</button>
 </form>
 
@@ -19,14 +19,14 @@
             <?php if ((int) $tache['terminee'] === 1): ?>
                 <strong>Terminée</strong>
             <?php else: ?>
-                <form method="post">
+                <form method="post" action="index.php?page=taches">
                     <input type="hidden" name="action" value="terminer">
                     <input type="hidden" name="id" value="<?= (int) $tache['id'] ?>">
                     <button type="submit">Terminer</button>
                 </form>
             <?php endif; ?>
 
-            <form method="post">
+            <form method="post" action="index.php?page=taches">
                 <input type="hidden" name="action" value="supprimer">
                 <input type="hidden" name="id" value="<?= (int) $tache['id'] ?>">
                 <button type="submit">Supprimer</button>
@@ -39,7 +39,7 @@
     <p><?= e($message) ?></p>
 <?php endif; ?>
 
-<form method="post" id="formulaire-tache">
+<form method="post" action="index.php?page=taches" id="formulaire-tache">
     <input type="hidden" name="action" value="ajouter">
     <label for="titre">Nouvelle tâche</label>
     <?php if ($erreur !== ''): ?>

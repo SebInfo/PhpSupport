@@ -101,3 +101,99 @@ Puis ouvrir `TacheControleur::afficher()` et suivre : contrôle de session,
 vue. Ouvrir aussi `AdministrationControleur::afficher()` pour montrer que le
 test du rôle précède la requête SQL. Tester une connexion, une action sur une
 tâche et l'accès HTTP 403 d'un utilisateur ordinaire à l'administration.
+
+## Étape 4 — Routage et contrôleur frontal
+
+`public/index.php` est maintenant le seul point d'entrée PHP public. Il joue
+deux rôles visibles dans le même fichier : le contrôleur frontal initialise les
+dépendances communes ; le `switch` fait le routage en choisissant explicitement
+un contrôleur et une méthode. La valeur de `page` ne sert jamais à construire un
+nom de fichier, de classe ou de méthode.
+
+Extrait à projeter :
+
+```php
+case 'taches':
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        $tacheControleur->afficher();
+        exit;
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $tacheControleur->traiter();
+        exit;
+    }
+
+    repondreMethodeNonAutorisee(['GET', 'POST']);
+```
+
+Les routes sont les suivantes :
+
+| URL | Méthodes | Action |
+| --- | --- | --- |
+| `index.php` | GET | Liste des tâches (route par défaut) |
+| `index.php?page=taches` | GET, POST | Affichage et actions sur les tâches |
+| `index.php?page=connexion` | GET, POST | Formulaire et traitement de connexion |
+| `index.php?page=inscription` | GET, POST | Formulaire et création de compte |
+| `index.php?page=administration` | GET | Administration réservée au rôle admin |
+| `index.php?page=deconnexion` | POST | Déconnexion |
+
+Une route inconnue, ou une valeur `page` qui n'est pas une chaîne, répond 404.
+Une méthode interdite répond 405 et indique les méthodes acceptées dans l'en-tête
+`Allow`. Les anciens scripts `connexion.php`, `inscription.php`,
+`administration.php` et `deconnexion.php` ont été retirés : leurs anciennes URLs
+répondent donc désormais 404. Le frontal vérifie aussi le chemin demandé car le
+serveur de développement PHP peut autrement diriger une URL absente vers
+`index.php`. Tous les liens, redirections et formulaires visent les routes
+ci-dessus.
+
+Arborescence finale utile :
+
+```text
+config/
+  connexion-bdd.php
+  fonctions.php
+  session.php
+public/
+  index.php
+  validation.js
+src/
+  Controleurs/
+  Modeles/
+vues/
+  taches.php
+  connexion.php
+  inscription.php
+  administration.php
+```
+
+## Vérifications réalisées
+
+Après chaque étape : syntaxe PHP des fichiers concernés, autoload PSR-4,
+`composer check-platform-reqs`, contrôle des diffs et connexion PDO MySQL locale.
+Les tests HTTP locaux ont couvert l'inscription invalide, valide et en doublon,
+la vérification de l'empreinte, la connexion invalide et valide, la régénération
+de l'identifiant de session, le CRUD des tâches, les réponses 403 utilisateur
+et 200 admin, la déconnexion POST (303), son refus en GET (405 avec `Allow`),
+l'accès refusé après déconnexion, les routes inconnues (404) et les méthodes
+incorrectes (405). Des comptes et tâches temporaires ont été supprimés après les
+tests.
+
+Les protections conservées sont les requêtes PDO préparées, les validations côté
+serveur, l'échappement HTML, le hachage et la vérification des mots de passe,
+les attributs de session, la régénération après connexion, le contrôle du rôle
+côté serveur et la déconnexion POST. Comme au Live 3, il n'y a pas de protection
+CSRF, de limitation des tentatives, de confirmation par email ou de récupération
+de mot de passe : ce projet reste un support pédagogique et non une application
+de production.
+
+## Démonstration finale
+
+1. Dans VS Code, ouvrir `public/index.php`, puis suivre la route `taches` vers
+   `TacheControleur`, `ListeTaches` et `vues/taches.php`.
+2. Dans le navigateur, ouvrir `index.php?page=connexion`, puis se connecter et
+   ajouter une tâche pour observer la redirection 303.
+3. Ouvrir `index.php?page=inconnue` pour montrer le 404, puis demander
+   `index.php?page=deconnexion` en GET pour montrer le 405 et `Allow: POST`.
+4. Avec un utilisateur simple, ouvrir la route `administration` pour montrer le
+   403 ; reconnecter un compte admin pour montrer la même route autorisée.

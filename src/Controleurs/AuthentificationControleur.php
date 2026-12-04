@@ -98,7 +98,7 @@ class AuthentificationControleur
 
                 try {
                     $this->gestionUtilisateurs->ajouter($email, $empreinte);
-                    header('Location: inscription.php?message=compte-cree', true, 303);
+                    header('Location: index.php?page=inscription&message=compte-cree', true, 303);
                     exit;
                 } catch (PDOException) {
                     // La contrainte UNIQUE peut détecter un doublon entre deux requêtes.
@@ -142,7 +142,7 @@ class AuthentificationControleur
 
         session_destroy();
 
-        header('Location: connexion.php', true, 303);
+        header('Location: index.php?page=connexion', true, 303);
         exit;
     }
 }

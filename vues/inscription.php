@@ -8,7 +8,7 @@
     <p role="alert"><?= e($erreur) ?></p>
 <?php endif; ?>
 
-<form method="post">
+<form method="post" action="index.php?page=inscription">
     <p>
         <label for="email">Adresse email</label>
         <input

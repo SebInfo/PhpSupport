@@ -66,7 +66,7 @@ class TacheControleur
                 $erreur = 'Le titre doit contenir entre 1 et 120 caractères.';
             } else {
                 $this->listeTaches->ajouter($titre);
-                header('Location: index.php?message=ajoutee', true, 303);
+                header('Location: index.php?page=taches&message=ajoutee', true, 303);
                 exit;
             }
         } elseif (
@@ -78,11 +78,11 @@ class TacheControleur
             $message = 'L’identifiant de la tâche est invalide.';
         } elseif ($action === 'terminer') {
             $this->listeTaches->terminer((int) $_POST['id']);
-            header('Location: index.php?message=terminee', true, 303);
+            header('Location: index.php?page=taches&message=terminee', true, 303);
             exit;
         } elseif ($action === 'supprimer') {
             $this->listeTaches->supprimer((int) $_POST['id']);
-            header('Location: index.php?message=supprimee', true, 303);
+            header('Location: index.php?page=taches&message=supprimee', true, 303);
             exit;
         } else {
             $message = 'L’action demandée est invalide.';
@@ -97,7 +97,7 @@ class TacheControleur
     private function verifierConnexion(): void
     {
         if (!isset($_SESSION['utilisateur_id'])) {
-            header('Location: connexion.php');
+            header('Location: index.php?page=connexion');
             exit;
         }
     }

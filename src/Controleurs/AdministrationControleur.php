@@ -19,7 +19,7 @@ class AdministrationControleur
     public function afficher(): void
     {
         if (!isset($_SESSION['utilisateur_id'])) {
-            header('Location: connexion.php');
+            header('Location: index.php?page=connexion');
             exit;
         }
 

@@ -4,7 +4,7 @@
     <p role="alert"><?= e($erreur) ?></p>
 <?php endif; ?>
 
-<form method="post">
+<form method="post" action="index.php?page=connexion">
     <p>
         <label for="email">Adresse email</label>
         <input
@@ -29,4 +29,4 @@
     <button type="submit">Se connecter</button>
 </form>
 
-<p><a href="inscription.php">Créer un compte</a></p>
+<p><a href="index.php?page=inscription">Créer un compte</a></p>
