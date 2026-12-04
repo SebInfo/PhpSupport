@@ -2,6 +2,8 @@
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/session.php';
 
+use App\Modeles\ListeTaches;
+
 if (!isset($_SESSION['utilisateur_id'])) {
     header('Location: connexion.php');
     exit;
@@ -15,15 +17,9 @@ function e(string $texte): string
     return htmlspecialchars($texte, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-$configuration = require __DIR__ . '/../config/database.php';
-$pdo = new PDO(
-    $configuration['dsn'],
-    $configuration['utilisateur'],
-    $configuration['mot_de_passe'],
-    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-);
+$pdo = require __DIR__ . '/../config/connexion-bdd.php';
 
-$listeTaches = new App\ListeTaches($pdo);
+$listeTaches = new ListeTaches($pdo);
 $titre = '';
 $erreur = '';
 $message = '';

@@ -2,7 +2,7 @@
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/session.php';
 
-use App\Utilisateur;
+use App\Modeles\Utilisateur;
 
 /**
  * Échappe un texte avant de l'insérer dans le HTML.
@@ -22,13 +22,7 @@ if (($_SESSION['role'] ?? '') !== 'admin') {
     exit('Accès interdit.');
 }
 
-$configuration = require __DIR__ . '/../config/database.php';
-$pdo = new PDO(
-    $configuration['dsn'],
-    $configuration['utilisateur'],
-    $configuration['mot_de_passe'],
-    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-);
+$pdo = require __DIR__ . '/../config/connexion-bdd.php';
 
 $gestionUtilisateurs = new Utilisateur($pdo);
 $utilisateurs = $gestionUtilisateurs->tousPourAdministration();

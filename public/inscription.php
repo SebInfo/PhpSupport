@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
 
-use App\Utilisateur;
+use App\Modeles\Utilisateur;
 
 /**
  * Échappe un texte avant de l'insérer dans le HTML.
@@ -11,13 +11,7 @@ function e(string $texte): string
     return htmlspecialchars($texte, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-$configuration = require __DIR__ . '/../config/database.php';
-$pdo = new PDO(
-    $configuration['dsn'],
-    $configuration['utilisateur'],
-    $configuration['mot_de_passe'],
-    [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-);
+$pdo = require __DIR__ . '/../config/connexion-bdd.php';
 
 $gestionUtilisateurs = new Utilisateur($pdo);
 $email = '';

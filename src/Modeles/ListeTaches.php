@@ -1,9 +1,12 @@
 <?php
 
-namespace App;
+namespace App\Modeles;
 
 use PDO;
 
+/**
+ * Accède aux tâches enregistrées dans la base de données.
+ */
 class ListeTaches
 {
     public function __construct(private PDO $pdo)
