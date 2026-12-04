@@ -1,0 +1,20 @@
+<h1>Administration</h1>
+
+<p><a href="index.php">Retour aux tâches</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th scope="col">Adresse email</th>
+            <th scope="col">Rôle</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($utilisateurs as $utilisateur): ?>
+            <tr>
+                <td><?= e($utilisateur['email']) ?></td>
+                <td><?= e($utilisateur['role']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

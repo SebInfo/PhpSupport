@@ -46,3 +46,28 @@ Tester le CRUD, l'inscription et la connexion dans le navigateur.
 Les protections existantes sont conservées : requêtes préparées, validation
 serveur, échappement HTML, hachage des mots de passe, sessions et déconnexion
 POST. Le Live 3 ne possédait pas de jeton CSRF ; cette étape n'en ajoute pas.
+
+## Étape 2 — Séparer les vues de la logique applicative
+
+Le HTML des quatre écrans est désormais dans `vues/`, hors de `public/` :
+`taches.php`, `connexion.php`, `inscription.php` et `administration.php`.
+Chaque point d'entrée public conserve provisoirement la requête HTTP, les
+contrôles d'accès, les validations, les appels aux modèles et les redirections.
+Il prépare ensuite les variables de présentation et charge sa vue avec
+`require`.
+
+Les vues affichent des variables déjà préparées, des conditions et des boucles,
+mais elles ne font aucune requête SQL, validation, redirection ou décision
+d'autorisation. `config/fonctions.php` contient le seul helper `e()` partagé
+pour l'échappement HTML.
+
+Fichiers principaux :
+
+- `vues/taches.php`, à suivre avec la variable `$taches` ;
+- les trois autres vues et `config/fonctions.php` ;
+- les pages de `public/`, devenues plus faciles à lire avant la vue.
+
+À montrer : partir de `$taches = $listeTaches->toutes()` dans `public/index.php`,
+puis passer à `vues/taches.php` pour observer le `foreach`. Modifier brièvement
+le titre `<h1>` dans la vue permet de constater que le traitement ne change pas ;
+restaurer ensuite le titre avant de poursuivre.

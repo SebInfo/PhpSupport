@@ -1,16 +1,9 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/session.php';
+require __DIR__ . '/../config/fonctions.php';
 
 use App\Modeles\Utilisateur;
-
-/**
- * Échappe un texte avant de l'insérer dans le HTML.
- */
-function e(string $texte): string
-{
-    return htmlspecialchars($texte, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
 
 if (isset($_SESSION['utilisateur_id'])) {
     header('Location: index.php', true, 303);
@@ -56,36 +49,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erreur = 'Adresse email ou mot de passe incorrect.';
     http_response_code(422);
 }
-?>
-<h1>Connexion</h1>
-
-<?php if ($erreur !== ''): ?>
-    <p role="alert"><?= e($erreur) ?></p>
-<?php endif; ?>
-
-<form method="post">
-    <p>
-        <label for="email">Adresse email</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            value="<?= e($email) ?>"
-            required
-        >
-    </p>
-
-    <p>
-        <label for="mot_de_passe">Mot de passe</label>
-        <input
-            type="password"
-            id="mot_de_passe"
-            name="mot_de_passe"
-            required
-        >
-    </p>
-
-    <button type="submit">Se connecter</button>
-</form>
-
-<p><a href="inscription.php">Créer un compte</a></p>
+require __DIR__ . '/../vues/connexion.php';
