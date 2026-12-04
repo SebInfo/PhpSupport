@@ -71,3 +71,33 @@ Fichiers principaux :
 puis passer à `vues/taches.php` pour observer le `foreach`. Modifier brièvement
 le titre `<h1>` dans la vue permet de constater que le traitement ne change pas ;
 restaurer ensuite le titre avant de poursuivre.
+
+## Étape 3 — Introduire les contrôleurs MVC
+
+`src/Controleurs/` contient trois classes concrètes : `TacheControleur`,
+`AuthentificationControleur` et `AdministrationControleur`. Un contrôleur reçoit
+la demande, vérifie d'abord les accès requis, appelle le modèle injecté par son
+constructeur, puis choisit une vue ou une redirection.
+
+Les fichiers publics restent provisoirement des points d'entrée distincts. Ils
+chargent Composer et la configuration utile, construisent le modèle et le
+contrôleur, puis appellent une méthode explicite. Ils ne dupliquent plus les
+validations ni les traitements.
+
+Extrait à projeter dans `public/index.php` :
+
+```php
+$controleur = new TacheControleur(new ListeTaches($pdo));
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controleur->traiter();
+} else {
+    $controleur->afficher();
+}
+```
+
+Puis ouvrir `TacheControleur::afficher()` et suivre : contrôle de session,
+`$this->listeTaches->toutes()`, variables de présentation, puis `require` de la
+vue. Ouvrir aussi `AdministrationControleur::afficher()` pour montrer que le
+test du rôle précède la requête SQL. Tester une connexion, une action sur une
+tâche et l'accès HTTP 403 d'un utilisateur ordinaire à l'administration.
