@@ -131,7 +131,7 @@ Les routes sont les suivantes :
 
 | URL | Méthodes | Action |
 | --- | --- | --- |
-| `index.php` | GET | Liste des tâches (route par défaut) |
+| `index.php` | GET, POST | Liste des tâches par défaut et actions du formulaire |
 | `index.php?page=taches` | GET, POST | Affichage et actions sur les tâches |
 | `index.php?page=connexion` | GET, POST | Formulaire et traitement de connexion |
 | `index.php?page=inscription` | GET, POST | Formulaire et création de compte |
