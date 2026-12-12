@@ -5,7 +5,7 @@ namespace App\Modeles;
 use PDO;
 
 /**
- * Accède aux tâches enregistrées dans la base de données.
+ * Accède uniquement aux tâches des projets autorisés.
  */
 class ListeTaches
 {
@@ -13,49 +13,103 @@ class ListeTaches
     {
     }
 
-    public function toutes(): array
+    /**
+     * Retourne les tâches du projet appartenant à l'utilisateur indiqué.
+     *
+     * @return array<int, array{id: int, titre: string, statut: string}>
+     */
+    public function pourProjet(int $id, int $uid): array
     {
-        $requete = $this->pdo->query(
-            'SELECT id, titre, terminee FROM taches ORDER BY id'
+        $requete = $this->pdo->prepare(
+            'SELECT t.id, t.titre, t.statut
+             FROM taches AS t
+             JOIN projets AS p ON p.id = t.projet_id
+             WHERE p.id = :id AND p.utilisateur_id = :uid
+             ORDER BY t.id'
         );
+        $requete->execute(['id' => $id, 'uid' => $uid]);
 
         return $requete->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function ajouter(string $titre): void
+    /**
+     * @return array{id: int}|false
+     */
+    public function trouverDansProjet(int $idTache, int $idProjet, int $uid): array|false
     {
         $requete = $this->pdo->prepare(
-            'INSERT INTO taches (titre, terminee) VALUES (:titre, 0)'
+            'SELECT t.id
+             FROM taches AS t
+             JOIN projets AS p ON p.id = t.projet_id
+             WHERE t.id = :id_tache
+               AND t.projet_id = :id_projet
+               AND p.utilisateur_id = :uid'
         );
+        $requete->execute([
+            'id_tache' => $idTache,
+            'id_projet' => $idProjet,
+            'uid' => $uid,
+        ]);
 
-        // execute() associe directement la valeur à :titre.
-        // Forme plus détaillée, équivalente :
-        // $requete->bindValue(':titre', $titre, PDO::PARAM_STR);
-        // $requete->execute();
-        $requete->execute(['titre' => $titre]);
+        return $requete->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function terminer(int $id): void
+    /**
+     * Ajoute une tâche au seul projet du propriétaire indiqué.
+     */
+    public function ajouter(int $idProjet, int $uid, string $titre): void
     {
         $requete = $this->pdo->prepare(
-            'UPDATE taches SET terminee = 1 WHERE id = :id'
+            "INSERT INTO taches (titre, projet_id, statut)
+             SELECT :titre, p.id, 'a_faire'
+             FROM projets AS p
+             WHERE p.id = :id_projet AND p.utilisateur_id = :uid"
         );
-
-        // Ici, bindValue() permettrait de préciser que l'identifiant est un entier :
-        // $requete->bindValue(':id', $id, PDO::PARAM_INT);
-        // $requete->execute();
-        $requete->execute(['id' => $id]);
+        $requete->execute([
+            'titre' => $titre,
+            'id_projet' => $idProjet,
+            'uid' => $uid,
+        ]);
     }
 
-    public function supprimer(int $id): void
+    /**
+     * Met à jour le statut sans pouvoir sortir du projet autorisé.
+     */
+    public function modifierStatut(int $idTache, int $idProjet, int $uid, string $statut): void
     {
         $requete = $this->pdo->prepare(
-            'DELETE FROM taches WHERE id = :id'
+            'UPDATE taches AS t
+             JOIN projets AS p ON p.id = t.projet_id
+             SET t.statut = :statut
+             WHERE t.id = :id_tache
+               AND t.projet_id = :id_projet
+               AND p.utilisateur_id = :uid'
         );
+        $requete->execute([
+            'statut' => $statut,
+            'id_tache' => $idTache,
+            'id_projet' => $idProjet,
+            'uid' => $uid,
+        ]);
+    }
 
-        // Même possibilité pour la suppression :
-        // $requete->bindValue(':id', $id, PDO::PARAM_INT);
-        // $requete->execute();
-        $requete->execute(['id' => $id]);
+    /**
+     * Supprime une tâche du seul projet et propriétaire indiqués.
+     */
+    public function supprimer(int $idTache, int $idProjet, int $uid): void
+    {
+        $requete = $this->pdo->prepare(
+            'DELETE t
+             FROM taches AS t
+             JOIN projets AS p ON p.id = t.projet_id
+             WHERE t.id = :id_tache
+               AND t.projet_id = :id_projet
+               AND p.utilisateur_id = :uid'
+        );
+        $requete->execute([
+            'id_tache' => $idTache,
+            'id_projet' => $idProjet,
+            'uid' => $uid,
+        ]);
     }
 }

@@ -30,6 +30,9 @@
                 <?php if ($projet['description'] !== ''): ?>
                     <p><?= e($projet['description']) ?></p>
                 <?php endif; ?>
+                <a href="index.php?page=taches&amp;projet_id=<?= (int) $projet['id'] ?>">
+                    Ouvrir
+                </a>
                 <a href="index.php?page=projets&amp;id=<?= (int) $projet['id'] ?>">
                     Modifier
                 </a>
