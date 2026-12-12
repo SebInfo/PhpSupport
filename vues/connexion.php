@@ -4,7 +4,6 @@
 
 <?php if ($message !== ''): ?>
     <p class="message"><?= e($message) ?></p>
-    <p><a class="bouton" href="index.php?page=connexion">Se connecter</a></p>
 <?php endif; ?>
 
 <?php if ($erreur !== ''): ?>

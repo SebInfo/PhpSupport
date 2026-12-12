@@ -39,15 +39,6 @@ button {
     cursor: pointer;
 }
 
-.bouton {
-    display: inline-block;
-    padding: 0.4rem 0.7rem;
-    border-radius: 0.25rem;
-    color: #ffffff;
-    background: #1e3a5f;
-    text-decoration: none;
-}
-
 .message {
     padding: 0.75rem;
     border-left: 4px solid #15803d;
