@@ -14,6 +14,8 @@ class ListeProjets
     }
 
     /**
+     * Retourne les projets appartenant à un utilisateur.
+     *
      * @return array<int, array{id: int, nom: string, description: string}>
      */
     public function tous(int $uid): array
@@ -30,6 +32,8 @@ class ListeProjets
     }
 
     /**
+     * Cherche le projet seulement s'il appartient à l'utilisateur indiqué.
+     *
      * @return array{id: int, nom: string, description: string}|false
      */
     public function trouver(int $id, int $uid): array|false
@@ -44,6 +48,7 @@ class ListeProjets
         return $requete->fetch(PDO::FETCH_ASSOC);
     }
 
+    /** Ajoute un projet au compte issu de la session. */
     public function ajouter(int $uid, string $nom, string $description): void
     {
         $requete = $this->pdo->prepare(
@@ -57,6 +62,7 @@ class ListeProjets
         ]);
     }
 
+    /** Modifie un projet en filtrant l'identifiant et son propriétaire. */
     public function modifier(int $id, int $uid, string $nom, string $description): void
     {
         $requete = $this->pdo->prepare(
@@ -72,6 +78,7 @@ class ListeProjets
         ]);
     }
 
+    /** Supprime le projet : MySQL supprimera ses tâches par cascade au jalon 3. */
     public function supprimer(int $id, int $uid): void
     {
         $requete = $this->pdo->prepare(
