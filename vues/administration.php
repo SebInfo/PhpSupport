@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="style.css">
+
 <h1>Administration</h1>
 
 <p><a href="index.php?page=projets">Retour aux projets</a></p>

@@ -26,6 +26,11 @@ class AuthentificationControleur
 
         $email = '';
         $erreur = '';
+        $message = '';
+
+        if (isset($_GET['message']) && $_GET['message'] === 'compte-cree') {
+            $message = 'Votre compte a été créé. Vous pouvez maintenant vous connecter.';
+        }
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $emailSaisi = $_POST['email'] ?? '';
@@ -98,7 +103,7 @@ class AuthentificationControleur
 
                 try {
                     $this->gestionUtilisateurs->ajouter($email, $empreinte);
-                    header('Location: index.php?page=inscription&message=compte-cree', true, 303);
+                    header('Location: index.php?page=connexion&message=compte-cree', true, 303);
                     exit;
                 } catch (PDOException) {
                     // La contrainte UNIQUE peut détecter un doublon entre deux requêtes.

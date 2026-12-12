@@ -1,4 +1,10 @@
+<link rel="stylesheet" href="style.css">
+
 <h1>Connexion</h1>
+
+<?php if ($message !== ''): ?>
+    <p class="message"><?= e($message) ?></p>
+<?php endif; ?>
 
 <?php if ($erreur !== ''): ?>
     <p role="alert"><?= e($erreur) ?></p>

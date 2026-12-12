@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="style.css">
+
 <h1>Mes projets</h1>
 
 <p>Connecté avec l'adresse <?= e($emailConnecte) ?></p>

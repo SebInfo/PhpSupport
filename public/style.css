@@ -1,3 +1,56 @@
+body {
+    max-width: 760px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    color: #1f2937;
+    background: #f8fafc;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1,
+h2 {
+    color: #1e3a5f;
+}
+
+form {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+    background: #ffffff;
+}
+
+input,
+textarea,
+select,
+button {
+    padding: 0.4rem;
+    font: inherit;
+}
+
+textarea {
+    width: 100%;
+    min-height: 5rem;
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+}
+
+.message {
+    padding: 0.75rem;
+    border-left: 4px solid #15803d;
+    background: #dcfce7;
+}
+
+p[role="alert"] {
+    padding: 0.75rem;
+    border-left: 4px solid #b91c1c;
+    background: #fee2e2;
+}
+
 .statut-a_faire {
     color: #b91c1c;
 }
