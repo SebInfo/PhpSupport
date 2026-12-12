@@ -39,29 +39,31 @@
                     <?= e($statut['libelle']) ?>
                 </span>
 
-                <form method="post" action="index.php?page=taches&amp;projet_id=<?= (int) $projet['id'] ?>">
-                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                    <input type="hidden" name="action" value="modifier_statut">
-                    <input type="hidden" name="projet_id" value="<?= (int) $projet['id'] ?>">
-                    <input type="hidden" name="id" value="<?= (int) $tache['id'] ?>">
-                    <label for="statut-<?= (int) $tache['id'] ?>">Statut</label>
-                    <select id="statut-<?= (int) $tache['id'] ?>" name="statut">
-                        <?php foreach ($statuts as $valeur => $details): ?>
-                            <option value="<?= e($valeur) ?>"<?= $valeur === $tache['statut'] ? ' selected' : '' ?>>
-                                <?= e($details['libelle']) ?>
-                            </option>
-                        <?php endforeach; ?>
-                    </select>
-                    <button type="submit">Enregistrer le statut</button>
-                </form>
+                <div class="actions-tache">
+                    <form class="formulaire-action" method="post" action="index.php?page=taches&amp;projet_id=<?= (int) $projet['id'] ?>">
+                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                        <input type="hidden" name="action" value="modifier_statut">
+                        <input type="hidden" name="projet_id" value="<?= (int) $projet['id'] ?>">
+                        <input type="hidden" name="id" value="<?= (int) $tache['id'] ?>">
+                        <label for="statut-<?= (int) $tache['id'] ?>">Statut</label>
+                        <select id="statut-<?= (int) $tache['id'] ?>" name="statut">
+                            <?php foreach ($statuts as $valeur => $details): ?>
+                                <option value="<?= e($valeur) ?>"<?= $valeur === $tache['statut'] ? ' selected' : '' ?>>
+                                    <?= e($details['libelle']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit">Enregistrer le statut</button>
+                    </form>
 
-                <form method="post" action="index.php?page=taches&amp;projet_id=<?= (int) $projet['id'] ?>">
-                    <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                    <input type="hidden" name="action" value="supprimer">
-                    <input type="hidden" name="projet_id" value="<?= (int) $projet['id'] ?>">
-                    <input type="hidden" name="id" value="<?= (int) $tache['id'] ?>">
-                    <button type="submit">Supprimer</button>
-                </form>
+                    <form class="formulaire-action" method="post" action="index.php?page=taches&amp;projet_id=<?= (int) $projet['id'] ?>">
+                        <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
+                        <input type="hidden" name="action" value="supprimer">
+                        <input type="hidden" name="projet_id" value="<?= (int) $projet['id'] ?>">
+                        <input type="hidden" name="id" value="<?= (int) $tache['id'] ?>">
+                        <button class="bouton-supprimer" type="submit">Supprimer</button>
+                    </form>
+                </div>
             </li>
         <?php endforeach; ?>
     </ul>

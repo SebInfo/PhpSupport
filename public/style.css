@@ -39,6 +39,31 @@ button {
     cursor: pointer;
 }
 
+.actions-tache {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.formulaire-action {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.35rem;
+}
+
+.bouton-supprimer {
+    padding: 0.25rem 0.45rem;
+    border: 1px solid #b91c1c;
+    border-radius: 0.25rem;
+    color: #b91c1c;
+    background: #fff1f2;
+    font-size: 0.85rem;
+}
+
 .message {
     padding: 0.75rem;
     border-left: 4px solid #15803d;
