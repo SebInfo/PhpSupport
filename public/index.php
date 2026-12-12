@@ -6,7 +6,9 @@ require __DIR__ . '/../config/fonctions.php';
 
 use App\Controleurs\AdministrationControleur;
 use App\Controleurs\AuthentificationControleur;
+use App\Controleurs\ProjetControleur;
 use App\Controleurs\TacheControleur;
+use App\Modeles\ListeProjets;
 use App\Modeles\ListeTaches;
 use App\Modeles\Utilisateur;
 
@@ -30,7 +32,7 @@ function repondreMethodeNonAutorisee(array $methodesAutorisees): never
     exit('Méthode non autorisée.');
 }
 
-$page = $_GET['page'] ?? 'taches';
+$page = $_GET['page'] ?? 'projets';
 
 if (!is_string($page)) {
     http_response_code(404);
@@ -40,12 +42,27 @@ if (!is_string($page)) {
 // Le contrôleur frontal crée les dépendances partagées une seule fois.
 $pdo = require __DIR__ . '/../config/connexion-bdd.php';
 $listeTaches = new ListeTaches($pdo);
+$listeProjets = new ListeProjets($pdo);
 $gestionUtilisateurs = new Utilisateur($pdo);
 $tacheControleur = new TacheControleur($listeTaches);
+$projetControleur = new ProjetControleur($listeProjets);
 $authentificationControleur = new AuthentificationControleur($gestionUtilisateurs);
 $administrationControleur = new AdministrationControleur($gestionUtilisateurs);
 
 switch ($page) {
+    case 'projets':
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            $projetControleur->afficher();
+            exit;
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $projetControleur->traiter();
+            exit;
+        }
+
+        repondreMethodeNonAutorisee(['GET', 'POST']);
+
     case 'taches':
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $tacheControleur->afficher();

@@ -1,6 +1,6 @@
 <h1>Administration</h1>
 
-<p><a href="index.php?page=taches">Retour aux tâches</a></p>
+<p><a href="index.php?page=projets">Retour aux projets</a></p>
 
 <table>
     <thead>

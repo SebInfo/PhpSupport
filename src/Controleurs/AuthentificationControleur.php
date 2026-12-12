@@ -20,7 +20,7 @@ class AuthentificationControleur
     public function connexion(): void
     {
         if (isset($_SESSION['utilisateur_id'])) {
-            header('Location: index.php', true, 303);
+            header('Location: index.php?page=projets', true, 303);
             exit;
         }
 
@@ -47,7 +47,7 @@ class AuthentificationControleur
                     $_SESSION['email'] = $utilisateur['email'];
                     $_SESSION['role'] = $utilisateur['role'];
 
-                    header('Location: index.php', true, 303);
+                    header('Location: index.php?page=projets', true, 303);
                     exit;
                 }
             }
